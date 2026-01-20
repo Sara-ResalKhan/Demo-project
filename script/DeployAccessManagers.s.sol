@@ -14,19 +14,10 @@ contract DeployAccessManagers is Script {
         address usdcAddress = 0x036CbD53842c5426634e7929541eC2318f3dCF7e;
         address paymentVerifier = 0x91cfF0B6B334489296dd24E8Fd40f36B2756137f;
 
-        ContentAccessManager contentAccess = new ContentAccessManager(
-            creatorHubAddress
-        );
-        console.log(
-            "ContentAccessManager deployed to:",
-            address(contentAccess)
-        );
+        ContentAccessManager contentAccess = new ContentAccessManager(creatorHubAddress);
+        console.log("ContentAccessManager deployed to:", address(contentAccess));
 
-        X402AccessManager x402Access = new X402AccessManager(
-            creatorHubAddress,
-            usdcAddress,
-            paymentVerifier
-        );
+        X402AccessManager x402Access = new X402AccessManager(creatorHubAddress, usdcAddress, paymentVerifier);
         console.log("X402AccessManager deployed to:", address(x402Access));
 
         vm.stopBroadcast();
